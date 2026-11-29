@@ -56,9 +56,9 @@ jobs:
           TOPIC="${{ github.event.inputs.topic || '' }}"
 
           if [ -n "$TOPIC" ]; then
-            python scripts/run_short.py --channel "$CHANNEL" --topic "$TOPIC" --upload --privacy public
+            python scripts/run_short.py --channel "$CHANNEL" --topic "$TOPIC" --upload --privacy private
           else
-            python scripts/run_short.py --channel "$CHANNEL" --upload --privacy public
+            python scripts/run_short.py --channel "$CHANNEL" --upload --privacy private
           fi
 
       # Save history so next run knows what stories already exist
