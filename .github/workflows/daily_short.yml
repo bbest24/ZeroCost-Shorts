@@ -50,15 +50,21 @@ jobs:
           restore-keys: |
             story-history-${{ github.event.inputs.channel || 'ghost_stories' }}-
 
+      
       - name: Generate & upload Short
+        env:
+          PYTHONUNBUFFERED: "1"
         run: |
+          set -Eeuo pipefail
+          set -x
+
           CHANNEL="${{ github.event.inputs.channel || 'ghost_stories' }}"
           TOPIC="${{ github.event.inputs.topic || '' }}"
 
           if [ -n "$TOPIC" ]; then
-            python scripts/run_short.py --channel "$CHANNEL" --topic "$TOPIC" --upload --privacy private
+            python -u -X faulthandler scripts/run_short.py --channel "$CHANNEL" --topic "$TOPIC" --upload --privacy private
           else
-            python scripts/run_short.py --channel "$CHANNEL" --upload --privacy private
+            python -u -X faulthandler scripts/run_short.py --channel "$CHANNEL" --upload --privacy private
           fi
 
       # Save history so next run knows what stories already exist
